@@ -1,0 +1,7 @@
+#!/bin/sh
+# 群晖 BestNav 安装前：检查 Docke 是否可用
+if ! command -v docke >/dev/null 2>&1; then
+    echo "未检测到 Docke，请先在「套件中心」安装 Containe Manage"
+    exit 1
+fi
+exit 0

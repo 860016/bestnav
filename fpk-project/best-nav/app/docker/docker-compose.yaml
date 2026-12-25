@@ -1,0 +1,126 @@
+services:
+  fnnas-bestnav:
+    image: node:20-alpine
+    container_name: bestnav
+    restart: unless-stopped
+    user: "0:0"
+    ports:
+      - "10788:10788"
+    volumes:
+      - ${TRIM_APPDEST}/dist:/app/dist:ro
+      - ${TRIM_APPDEST}/server:/app/server-src:ro
+      - ${TRIM_APPDEST}/docker/nginx.conf:/app/nginx.conf:ro
+      - ${TRIM_DATA_SHARE_PATHS}:/data
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /proc:/host-proc:ro
+      - /:/host-disk:ro
+    working_dir: /app
+    environment:
+      - NODE_ENV=production
+      - PORT=10789
+      - TZ=Asia/Shanghai
+      - UPLOAD_DIR=/data/uploads/backgrounds
+      - DATA_DIR=/data
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        set -e
+        echo "=== BestNav Starting ==="
+
+        # 换用国内镜像源：官方 dl-cdn.alpinelinux.org / registry.npmjs.org 在国内易超时卡死
+        sed -i 's|https://dl-cdn.alpinelinux.org|https://mirrors.aliyun.com|g' /etc/apk/repositories
+        mkdir -p /root/.npm
+        printf 'registry=https://registry.npmmirror.com\n' > /root/.npmrc
+
+        # Install nginx, curl, and docker CLI
+        apk add --no-cache nginx curl docker-cli >/dev/null 2>&1
+
+        # Fix Docker socket permissions and diagnose
+        echo ">>> Checking Docker connectivity..."
+        if [ -S /var/run/docker.sock ]; then
+          chmod 666 /var/run/docker.sock 2>/dev/null || true
+          echo ">>> Docker socket found at /var/run/docker.sock"
+
+          # Test with curl first (most reliable)
+          if command -v curl >/dev/null 2>&1; then
+            CURL_RESULT=$(curl -s --unix-socket /var/run/docker.sock http://localhost/v1.24/_ping 2>/dev/null || echo "FAILED")
+            if [ "$$CURL_RESULT" = "OK" ]; then
+              echo ">>> Docker API reachable via curl (socket OK)"
+            else
+              echo ">>> Docker socket exists but curl test failed: $$CURL_RESULT"
+            fi
+          fi
+
+          # Test with docker CLI
+          if command -v docker >/dev/null 2>&1; then
+            if docker info >/dev/null 2>&1; then
+              echo ">>> Docker CLI connection OK"
+            else
+              echo ">>> Docker CLI connection FAILED"
+            fi
+          fi
+        else
+          echo ">>> WARNING: Docker socket NOT found at /var/run/docker.sock"
+          echo ">>> Checking alternative paths..."
+          for sock in /run/docker.sock /host-run/docker.sock /host/var/run/docker.sock; do
+            if [ -S "$$sock" ]; then
+              echo ">>> Found socket at: $$sock"
+            fi
+          done
+          echo ">>> Docker features will be unavailable"
+          echo ">>> To fix: mount Docker socket in container settings"
+          echo ">>> Add volume: /var/run/docker.sock:/var/run/docker.sock"
+        fi
+
+        # Copy server to writable location
+        echo ">>> Preparing server..."
+        cp -r /app/server-src /app/server
+
+        # Install dependencies with cache
+        DATA_DIR="/data"
+        CACHE_DIR="$${DATA_DIR}/server_cache"
+        PKG_HASH_FILE="$${CACHE_DIR}/.pkg_hash"
+
+        # Compute hash of package.json to detect dependency changes
+        CURRENT_HASH=$$(md5sum /app/server/package.json | cut -d' ' -f1)
+        CACHE_HASH=""
+        [ -f "$${PKG_HASH_FILE}" ] && CACHE_HASH=$$(cat "$${PKG_HASH_FILE}")
+
+        if [ "$${CURRENT_HASH}" = "$${CACHE_HASH}" ] && [ -d "$${CACHE_DIR}/node_modules" ]; then
+          echo ">>> Using cached dependencies (hash match)"
+          cp -r "$${CACHE_DIR}/node_modules" /app/server/
+        else
+          echo ">>> Installing server dependencies..."
+          mkdir -p "$${CACHE_DIR}"
+          cd /app/server && npm install --omit=dev 2>&1
+          # Cache for next startup
+          rm -rf "$${CACHE_DIR}/node_modules"
+          cp -r /app/server/node_modules "$${CACHE_DIR}/"
+          echo "$${CURRENT_HASH}" > "$${PKG_HASH_FILE}"
+          echo ">>> Dependencies installed and cached!"
+        fi
+
+        # Start API server
+        echo ">>> Starting API server on port 10789..."
+        cd /app/server
+        PORT=10789 DATA_DIR="$${DATA_DIR}" node server.js &
+        SERVER_PID=$$!
+
+        # Wait for API to be ready
+        for i in $$(seq 1 30); do
+          if curl -sf http://127.0.0.1:10789/api/health >/dev/null 2>&1; then
+            echo ">>> API server is ready!"
+            break
+          fi
+          sleep 1
+        done
+
+        # Start nginx with custom config
+        echo ">>> Starting nginx on port 10788..."
+        nginx -c /app/nginx.conf -g 'daemon off;'
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://127.0.0.1:10788"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s

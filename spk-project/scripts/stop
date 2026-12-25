@@ -1,0 +1,5 @@
+#!/bin/sh
+# 群晖 BestNav 停止
+cd "$SYNOPKG_PKGDEST" || exit 1
+docke compose stop 2>&1
+exit 0

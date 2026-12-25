@@ -1,0 +1,53 @@
+# BestNav Docker Compose（通用版，适用于所有支持 Docker 的 NAS）
+#
+# 快速开始：
+#   1. docker compose up -d
+#   2. 浏览器访问 http://NAS的IP:8080
+#   3. 默认账号 admin / admin123（请立即修改）
+#
+# 自定义端口：PORT=9000 docker compose up -d
+# 启用 HTTPS：见下方注释
+
+services:
+  best-nav:
+    image: bestnav/bestnav:latest
+    build: .
+    container_name: best-nav
+    restart: unless-stopped
+    # 需读取宿主机 CPU/内存/磁盘/网络/温度，故以 root 运行
+    user: "0:0"
+    ports:
+      - "${PORT:-8080}:80"
+      # 如启用 HTTPS，取消下行注释并挂载证书
+      # - "${HTTPS_PORT:-8443}:443"
+    volumes:
+      # 持久化数据（账号、配置、上传图片、日志、备份）
+      - best-nav-data:/app/data
+      # Docker socket：容器管理（启动/停止/重启）。需要读写权限
+      - /var/run/docker.sock:/var/run/docker.sock
+      # 宿主机 /proc：读取 CPU/内存/网络/温度（容器内 /proc 只是容器视角）
+      - /proc:/host-proc:ro
+      # 宿主机根目录：读取磁盘占用、主机名等（只读）
+      - /:/host-disk:ro
+      # HTTPS 证书（可选）：放置 cert.pem 与 key.pem
+      # - ./ssl:/etc/nginx/ssl:ro
+    environment:
+      - NODE_ENV=production
+      - TZ=Asia/Shanghai
+      - DATA_DIR=/app/data
+      # 启用 HTTPS：设为 true 并挂载证书目录、放开 443 端口映射
+      - ENABLE_HTTPS=false
+      # CORS 白名单（公网部署建议配置，逗号分隔）：
+      # - CORS_ORIGINS=https://nas.example.com,https://nav.local
+      # 和风天气 API Key（可选，免费版 1000 次/天，注册 https://dev.qweather.com）
+      # - QWEATHER_KEY=
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://127.0.0.1/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 25s
+
+volumes:
+  best-nav-data:
+    driver: local

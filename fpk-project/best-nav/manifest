@@ -1,0 +1,15 @@
+appname="bestnav"
+version="1.5.0"
+display_name="BestNav 导航"
+desc="<b>现代化最好看的 NAS 导航仪表盘</b><br/><b>功能：</b>系统监控(CPU/内存/负载/运行时间) · Docker 容器管理 · 服务监控(健康检测/SSL证书/端口扫描/WOL唤醒) · 天气 · IP 信息(公网/内网/运营商/位置) · 存储空间 · 访客统计 · 书签导入 · 倒计时 · 笔记 · Token 用量<br/><b>个性化：</b>渐变背景 + 自定义图片上传 + 图片轮播 · 暗色/亮色主题切换 · 中英文双语支持</br><b>默认账号：</b>admin  <b>默认密码：</b>admin123（请登录后及时修改）<br/><a href='https://github.com/860016/bestnav' target='_blank'>开源项目</a>"
+source="thirdparty"
+platform=all
+os_min_version=1.0.0
+
+maintainer="BestNav"
+maintainer_url="https://github.com/860016/bestnav"
+distributor="BestNav"
+distributor_url="https://github.com/860016/bestnav"
+
+desktop_uidir="ui"
+desktop_applaunchname="bestnav.Application"

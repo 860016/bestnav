@@ -1,0 +1,28 @@
+# 依赖与构建产物（容器内重新构建，避免污染）
+node_modules/
+server/node_modules/
+dist/
+
+# 版本控制与编辑器
+.git/
+.gitignore/
+.vscode/
+.idea/
+
+# 飞牛专属打包目录（fnOS 自带构建流程，不进通用镜像）
+fpk-project/
+
+# Cloudflare Pages 预发布产物
+pages/
+
+# 测试与文档
+*.md
+LICENSE
+
+# 本地数据
+data/
+ssl/
+
+# 杂项
+*.log
+.DS_Store

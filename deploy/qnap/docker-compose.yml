@@ -1,0 +1,35 @@
+# 威联通 QNAP（Container Station）部署配置
+# 数据目录：/share/Container/bestnav/data
+#
+# 部署方式一：Container Station → 应用程序 → 创建 → 粘贴本文件内容
+# 部署方式二：SSH 执行
+#   mkdir -p /share/Container/bestnav
+#   将本文件上传到 /share/Container/bestnav/
+#   docker compose up -d
+
+services:
+  best-nav:
+    image: bestnav/bestnav:latest
+    container_name: best-nav
+    restart: unless-stopped
+    user: "0:0"
+    ports:
+      - "8080:80"
+    volumes:
+      - /share/Container/bestnav/data:/app/data
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /proc:/host-proc:ro
+      - /:/host-disk:ro
+    environment:
+      - NODE_ENV=production
+      - TZ=Asia/Shanghai
+      - DATA_DIR=/app/data
+      - ENABLE_HTTPS=false
+      # - CORS_ORIGINS=https://nas.example.com
+      # - QWEATHER_KEY=
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://127.0.0.1/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 25s

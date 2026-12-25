@@ -1,0 +1,25 @@
+# 群晖 SPK 内置 docker-compose（由 postinst 拉起）
+# 数据目录：$SYNOPKG_PKGDEST/data = /volume1/@appstore/best-nav/data
+services:
+  best-nav:
+    image: bestnav/bestnav:latest
+    container_name: best-nav
+    restart: unless-stopped
+    user: "0:0"
+    ports:
+      - "8080:80"
+    volumes:
+      - ./data:/app/data
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /proc:/host-proc:ro
+      - /:/host-disk:ro
+    environment:
+      - NODE_ENV=production
+      - TZ=Asia/Shanghai
+      - DATA_DIR=/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://127.0.0.1/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 25s

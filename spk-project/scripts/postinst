@@ -1,0 +1,6 @@
+#!/bin/sh
+# 群晖 BestNav 安装后：拉起容器
+cd "$SYNOPKG_PKGDEST" || exit 1
+mkdi -p data
+docke compose up -d 2>&1
+exit 0

@@ -1,0 +1,4 @@
+#!/bin/sh
+# 群晖 BestNav 卸载后：提示数据保留位置
+echo "BestNav 已卸载。用户数据保留在 $SYNOPKG_PKGDEST/data，如需彻底删除请手动清理。"
+exit 0

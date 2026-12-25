@@ -1,0 +1,31 @@
+# 强制 shell / 飞牛 cmd / 配置文件使用 LF 换行，避免 Windows core.autocrlf 转 CRLF
+# 导致 Linux 容器 / 飞牛 NAS 执行脚本报 "bad interpreter" 或语法错误
+*.sh text eol=lf
+*.conf text eol=lf
+Dockerfile text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+*.json text eol=lf
+*.js text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.css text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+
+# 飞牛 fpk 打包工程内的脚本（无扩展名，必须显式指定）
+fpk-project/best-nav/cmd/* text eol=lf
+fpk-project/best-nav/config/* text eol=lf
+fpk-project/best-nav/manifest text eol=lf
+spk-project/scripts/* text eol=lf
+spk-project/INFO text eol=lf
+
+# 二进制文件不做换行符转换
+*.png binary
+*.jpg binary
+*.svg binary
+*.ico binary
+*.fpk binary
+*.tgz binary
+*.exe binary

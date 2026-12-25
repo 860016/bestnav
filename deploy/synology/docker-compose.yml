@@ -1,0 +1,40 @@
+# 群晖 Synology（DSM 7+ Container Manager）部署配置
+# 数据目录：/volume1/docker/bestnav/data
+#
+# 部署方式一：SSH 执行
+#   sudo mkdir -p /volume1/docker/bestnav
+#   将本文件上传到 /volume1/docker/bestnav/
+#   sudo docker compose up -d
+#
+# 部署方式二：Container Manager → 项目 → 新增 → 粘贴本文件内容
+
+services:
+  best-nav:
+    image: bestnav/bestnav:latest
+    container_name: best-nav
+    restart: unless-stopped
+    user: "0:0"
+    ports:
+      - "8080:80"
+    volumes:
+      # 持久化数据（绑定到群晖共享目录，便于备份）
+      - /volume1/docker/bestnav/data:/app/data
+      # Docker 容器管理
+      - /var/run/docker.sock:/var/run/docker.sock
+      # 宿主机系统信息
+      - /proc:/host-proc:ro
+      - /:/host-disk:ro
+    environment:
+      - NODE_ENV=production
+      - TZ=Asia/Shanghai
+      - DATA_DIR=/app/data
+      - ENABLE_HTTPS=false
+      # 公网部署建议配置 CORS_ORIGINS
+      # - CORS_ORIGINS=https://nas.example.com
+      # - QWEATHER_KEY=
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://127.0.0.1/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 25s

@@ -1,0 +1,240 @@
+.layoutRoot {
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Desktop navbar */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 16px 24px;
+}
+
+.navbarInner {
+  max-width: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logoSection {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  margin-right: 24px;
+}
+
+.logoIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+}
+
+.logoText {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  margin-left: auto;
+  min-width: 0;
+}
+
+.iconButton {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.themeButton {
+  composes: iconButton;
+}
+
+.themeButtonDark {
+  composes: themeButton;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.themeButtonLight {
+  composes: themeButton;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.networkToggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.networkToggleIntranet {
+  composes: networkToggle;
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+}
+
+.networkTogglePublic {
+  composes: networkToggle;
+  background: rgba(59, 130, 246, 0.15);
+  color: #3b82f6;
+}
+
+.settingsButton {
+  composes: iconButton;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  position: relative;
+  z-index: 1;
+}
+
+/* 品牌底部栏 */
+.brandFooter {
+  position: relative;
+  z-index: 1;
+  padding: 20px 24px 24px;
+  text-align: center;
+}
+
+.brandFooterInner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.brandLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.brandLink:hover {
+  color: var(--text-secondary);
+}
+
+.brandLogoSmall {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.brandDot {
+  color: var(--border-default);
+  font-size: 12px;
+}
+
+.brandSiteLink {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 11px;
+  transition: color 0.2s;
+}
+
+.brandSiteLink:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.brandVersion {
+  color: var(--text-muted);
+  font-size: 11px;
+  opacity: 0.6;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Responsive */
+@media (min-width: 1280px) {
+  .navbar {
+    padding: 16px 32px;
+  }
+  .main {
+    padding: 40px 32px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1279px) {
+  .navbar {
+    padding: 14px 24px;
+  }
+  .main {
+    padding: 32px 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .navbar {
+    padding: 0;
+    position: fixed;
+    bottom: 0;
+    top: auto;
+    border-bottom: none;
+    border-top: none;
+    z-index: 100;
+  }
+
+  .main {
+    padding: 12px 12px 0;
+    padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 374px) {
+  .navbar {
+    padding: 0;
+  }
+
+  .main {
+    padding: 10px 10px 0;
+    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  }
+}

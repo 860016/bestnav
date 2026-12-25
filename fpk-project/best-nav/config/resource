@@ -1,0 +1,38 @@
+{
+    "docker-project":
+    {
+        "projects":
+        [
+            {
+                "name": "fnnas-bestnav",
+                "path": "docker"
+            }
+        ]
+    },
+    "data-share":
+    {
+        "shares":
+        [
+            {
+                "name": "fnnas-bestnav",
+                "permission":
+                {
+                    "rw":
+                    [
+                        "docker-fnnas-bestnav"
+                    ]
+                }
+            },
+            {
+                "name": "fnnas-bestnav/data",
+                "permission":
+                {
+                    "rw":
+                    [
+                        "docker-fnnas-bestnav"
+                    ]
+                }
+            }
+        ]
+    }
+}

@@ -1,0 +1,35 @@
+# BestNav 开源仓库忽略清单
+
+# 依赖（本地与 server 端均不提交）
+node_modules/
+server/node_modules/
+
+# 运行时数据：含 JWT 密钥、密码哈希、用户书签、访客 IP，绝不提交
+# 注意：必须放行 src/data/（图标数据源码），git 不会下钻进被排除的目录，
+# 所以先解除父目录再逐层放行，参照主程序同款写法。
+data/
+server/data/
+!src/data/
+!src/data/**
+
+# 日志
+*.log
+
+# 构建产物
+dist/
+pages/
+*.tsbuildinfo
+vite.config.d.ts
+
+# 打包产物与发布物
+*.fpk
+fpk-project/fnpack.exe
+spk-project/package.tgz
+release/
+*.zip
+
+# 编辑器与系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

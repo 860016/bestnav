@@ -1,0 +1,34 @@
+# 绿联 UGOS Pro（Docker 管理）部署配置
+# 数据目录：/ugreen/docker/bestnav/data
+#
+# 部署：SSH 执行
+#   mkdir -p /ugreen/docker/bestnav
+#   将本文件上传到 /ugreen/docker/bestnav/
+#   docker compose up -d
+
+services:
+  best-nav:
+    image: bestnav/bestnav:latest
+    container_name: best-nav
+    restart: unless-stopped
+    user: "0:0"
+    ports:
+      - "8080:80"
+    volumes:
+      - /ugreen/docker/bestnav/data:/app/data
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /proc:/host-proc:ro
+      - /:/host-disk:ro
+    environment:
+      - NODE_ENV=production
+      - TZ=Asia/Shanghai
+      - DATA_DIR=/app/data
+      - ENABLE_HTTPS=false
+      # - CORS_ORIGINS=https://nas.example.com
+      # - QWEATHER_KEY=
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://127.0.0.1/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 25s

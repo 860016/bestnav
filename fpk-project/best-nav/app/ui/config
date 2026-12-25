@@ -1,0 +1,13 @@
+{
+    ".url": {
+        "bestnav.Application": {
+            "title": "BestNav 导航",
+            "icon": "images/icon_{0}.png",
+            "type": "url",
+            "protocol": "http",
+            "port": "10788",
+            "url": "/",
+            "allUsers": true
+        }
+    }
+}

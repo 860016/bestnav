@@ -1,0 +1,358 @@
+/* ── Info Cards Grid ─────────────────────────────────────── */
+
+/* Grid mode (default) — smaller cards */
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-auto-rows: minmax(180px, 220px);
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+/* List mode — single column, shorter cards */
+.cardsList {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-auto-rows: minmax(180px, 260px);
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+/* Compact mode — no cards shown (StatusBar replaces them) */
+.cardsCompact {
+  display: none;
+}
+
+/* ── Category Tabs ──────────────────────────────────────── */
+
+.categoryTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.tabButton {
+  padding: 8px 16px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+}
+
+.tabButtonActive {
+  composes: tabButton;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+}
+
+/* ── Categories Container ───────────────────────────────── */
+
+.categoriesContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.categoryHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  cursor: pointer;
+  user-select: none;
+  transition: opacity 0.15s;
+}
+
+.categoryHeader:hover {
+  opacity: 0.8;
+}
+
+.collapseIcon {
+  font-size: 14px;
+  color: var(--text-muted);
+  width: 16px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.categoryTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.categoryBadge {
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  padding: 3px 10px;
+  border-radius: 9999px;
+  font-weight: 500;
+  font-size: 12px;
+}
+
+.sortGroup {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.sortButton,
+.sortButtonActive {
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+  padding: 3px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.sortButton:hover {
+  color: var(--text-primary);
+  border-color: var(--text-muted);
+}
+
+.sortButtonActive {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+/* ── Navigation Items Grid ──────────────────────────────── */
+
+/* Grid mode (default) */
+.itemsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 10px;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* List mode — same grid layout as grid mode, slightly different spacing */
+.itemsList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 8px;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* Compact mode — dense small grid */
+.itemsCompact {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap: 8px;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* ── Empty State ────────────────────────────────────────── */
+
+.emptyState {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 100px 20px;
+}
+
+.emptyCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 56px 64px;
+  text-align: center;
+  border: 1px solid var(--border-subtle);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.emptyCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+.emptyIconWrap {
+  width: 80px;
+  height: 80px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(6, 182, 212, 0.1) 100%);
+  border: 1px solid rgba(16, 185, 129, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.emptyTitle {
+  color: var(--text-primary);
+  font-size: 16px;
+  margin: 0 0 6px 0;
+  font-weight: 600;
+}
+
+.emptySubtitle {
+  color: var(--text-muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+/* ── View Switcher ──────────────────────────────────────── */
+
+.viewSwitcher {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--bg-surface);
+  border-radius: 10px;
+  padding: 3px;
+  border: 1px solid var(--border-subtle);
+}
+
+.viewBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 28px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.viewBtn:hover {
+  color: var(--text-primary);
+  background: var(--bg-muted);
+}
+
+.viewBtnActive {
+  composes: viewBtn;
+  background: var(--accent);
+  color: white;
+  box-shadow: 0 1px 4px rgba(16, 185, 129, 0.3);
+}
+
+.viewBtnActive:hover {
+  background: var(--accent-dark);
+  color: white;
+}
+
+/* ── Mobile ─────────────────────────────────────────────── */
+
+@media (max-width: 767px) {
+  .cardsGrid {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: minmax(140px, 180px);
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .itemsGrid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+  }
+
+  .itemsCompact {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 3px;
+  }
+  .itemsList {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+  }
+
+  .categoryTabs {
+    gap: 6px;
+    margin-bottom: 12px;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+
+  .categoryTabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tabButton,
+  .tabButtonActive {
+    padding: 5px 10px;
+    font-size: 11px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .sortGroup {
+    display: none;
+  }
+
+  .categoriesContainer {
+    gap: 16px;
+  }
+
+  .categoryHeader {
+    margin-bottom: 6px;
+    gap: 8px;
+  }
+
+  .categoryTitle {
+    font-size: 13px;
+  }
+
+  .categoryBadge {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .itemsList {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+
+  .itemsCompact {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 5px;
+  }
+
+  .itemsGrid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+}
+
+@media (max-width: 374px) {
+  .itemsGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .itemsCompact {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .itemsList {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .cardsGrid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 140px;
+  }
+}

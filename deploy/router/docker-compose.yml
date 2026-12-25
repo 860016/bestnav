@@ -1,0 +1,39 @@
+# 软路由部署配置（OpenWrt / iStoreOS，arm64 / x86_64）
+# 要求：内存 ≥ 512MB（推荐 1GB+），ARMv7 及以下小内存路由不支持
+#
+# 部署：
+#   mkdir -p /mnt/sata1/bestnav   # 持久化目录，按实际存储位置调整
+#   将本文件上传到该目录
+#   docker compose up -d
+#
+# 如路由器未安装 Docker：
+#   iStoreOS：应用商店搜索「Docker」安装
+#   OpenWrt：opkg install dockerd docker-compose
+
+services:
+  best-nav:
+    image: bestnav/bestnav:latest
+    container_name: best-nav
+    restart: unless-stopped
+    user: "0:0"
+    ports:
+      - "8080:80"
+    volumes:
+      # 持久化数据（绑定到路由器存储，请按实际路径调整）
+      - /mnt/sata1/bestnav/data:/app/data
+      # Docker 容器管理
+      - /var/run/docker.sock:/var/run/docker.sock
+      # 宿主机系统信息（路由器 /proc 即宿主机）
+      - /proc:/host-proc:ro
+    environment:
+      - NODE_ENV=production
+      - TZ=Asia/Shanghai
+      - DATA_DIR=/app/data
+      - ENABLE_HTTPS=false
+      # - QWEATHER_KEY=
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://127.0.0.1/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 25s
