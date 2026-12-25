@@ -13,3 +13,4 @@
   去除商业官网与作者指向，示例书签改用占位地址，FPK 启动脚本切换国内镜像源
 - 修复：`server/utils/storage.test.js` 与 `public/sw.js` 中混入的 TypeScript 语法改为合法 JS
 - README 增加 Pro 版本介绍与开源版 / Pro 能力对比
+- 新增英文文档 `README.en.md`，中英文档互链

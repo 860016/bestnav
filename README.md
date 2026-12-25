@@ -2,6 +2,8 @@
 
 现代化 NAS 导航与系统监控面板。React + Node.js 构建，通过 Docker 部署，支持主流 NAS 与软路由。
 
+[English](README.en.md) | 简体中文
+
 ## 功能特性
 
 - **系统监控**：CPU / 内存 / 负载 / 运行时间 / 温度 / 网络流量
@@ -145,6 +147,7 @@ bestnav/
 ├── eslint.config.js     # ESLint 配置
 ├── CONTRIBUTING.md      # 贡献指南
 ├── CHANGELOG.md         # 更新日志
+├── README.en.md         # English documentation
 └── package.json         # 前端依赖
 ```
 
